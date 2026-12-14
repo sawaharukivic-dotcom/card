@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e0e0e">
   <title>澤 青樹 (Haruki Sawa) — BackStage / VIC Inc.</title>
   <meta name="description" content="アバター1on1通話アプリ BackStage（VIC Inc.）澤 青樹のデジタル名刺・連絡先ページです。">
   <meta property="og:title" content="澤 青樹 — BackStage / VIC Inc.">
@@ -17,21 +18,19 @@
   <style>
     :root {
       --bs-pink: #f8148b;
-      --bs-cyan: #059685;
+      --bs-cyan: #63e7e5;
       --bs-grad-main: linear-gradient(90deg, #f80e8e, #ff6b45);
       --bs-grad-brand: linear-gradient(90deg, #3e9bff 0%, #63e7e5 32%, #f80e8e 68%, #ff6b45 100%);
 
-      --bg: #fafafa;
-      --fg: #0e0e0e;
-      --muted: #666670;
-      --bio: #3f3f46;
-      --line: rgba(14, 14, 14, 0.13);
-      --line-strong: #0e0e0e;
-      --grid: rgba(14, 14, 14, 0.035);
-      --card-bg: rgba(248, 20, 139, 0.03);
-      --btn-link-bg: #ffffff;
-      --cta-bg: var(--bs-grad-main);
-      --cta-fg: #fafafa;
+      --bg: #0e0e0e;
+      --fg: #f4f4f4;
+      --muted: #9898a2;
+      --bio: #d4d4dc;
+      --line: rgba(244, 244, 244, 0.14);
+      --line-strong: #f4f4f4;
+      --grid: rgba(244, 244, 244, 0.03);
+      --card-bg: rgba(248, 20, 139, 0.05);
+      --btn-link-bg: rgba(255, 255, 255, 0.03);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -156,18 +155,24 @@
       gap: 10px;
       margin-top: 2px;
     }
+    /* Official back-stage.app white pill CTA with gradient text */
     .btn-pill {
       width: 100%;
       padding: 14px 16px;
       border-radius: 9999px;
       border: none;
-      background: var(--cta-bg);
-      color: var(--cta-fg);
+      background: #fafafa;
       font-family: inherit;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       transition: opacity 0.15s;
+    }
+    .btn-pill span {
+      background: var(--bs-grad-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
     .btn-pill:active { opacity: 0.85; }
 
@@ -227,6 +232,7 @@
       width: 15px;
       height: 15px;
       border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .bottom-bar {
       height: 3px;
@@ -243,7 +249,7 @@
     </div>
 
     <section class="hero">
-      <img class="logo" src="assets/backstage-logo-black.png" alt="BackStage">
+      <img class="logo" src="assets/backstage-logo.png" alt="BackStage">
       <div>
         <h1 class="name">澤 青樹</h1>
         <div class="en">Haruki Sawa</div>
@@ -263,7 +269,7 @@
     </p>
 
     <section class="actions">
-      <button class="btn-pill" id="vcardBtn" type="button">連絡先を保存（vCard）</button>
+      <button class="btn-pill" id="vcardBtn" type="button"><span>連絡先を保存（vCard）</span></button>
 
       <a class="btn-link" href="mailto:h_sawa@virtualidol.info">
         <div>
