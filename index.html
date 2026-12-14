@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澤 青樹 (Haruki Sawa) — BackStage / VIC Inc.</title>
+  <meta name="description" content="アバター1on1通話アプリ BackStage（VIC Inc.）澤 青樹のデジタル名刺・連絡先ページです。">
+  <meta property="og:title" content="澤 青樹 — BackStage / VIC Inc.">
+  <meta property="og:description" content="BackStage 企画・PM・運営・クリエイター。連絡先保存・Discord・公式サイトはこちらから。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sawaharukivic-dotcom.github.io/card/">
+  <link rel="icon" type="image/png" href="assets/backstage-app-icon.png">
+  <link rel="apple-touch-icon" href="assets/backstage-app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=LINE+Seed+JP:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bs-pink: #f8148b;
+      --bs-cyan: #059685;
+      --bs-grad-main: linear-gradient(90deg, #f80e8e, #ff6b45);
+      --bs-grad-brand: linear-gradient(90deg, #3e9bff 0%, #63e7e5 32%, #f80e8e 68%, #ff6b45 100%);
+
+      --bg: #fafafa;
+      --fg: #0e0e0e;
+      --muted: #666670;
+      --bio: #3f3f46;
+      --line: rgba(14, 14, 14, 0.13);
+      --line-strong: #0e0e0e;
+      --grid: rgba(14, 14, 14, 0.035);
+      --card-bg: rgba(248, 20, 139, 0.03);
+      --btn-link-bg: #ffffff;
+      --cta-bg: var(--bs-grad-main);
+      --cta-fg: #fafafa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'LINE Seed JP', 'Noto Sans JP', sans-serif;
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 18px 34px;
+      font-feature-settings: 'palt' 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--line-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bs-cyan);
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .logo {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .roles-card {
+      border: 1.5px solid var(--bs-pink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .role-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .box {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: var(--bs-grad-main);
+      display: grid;
+      place-items: center;
+    }
+    .box svg {
+      width: 9px;
+      height: 9px;
+      stroke: #fff;
+      stroke-width: 2.4;
+      fill: none;
+    }
+
+    .bio {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--bio);
+      letter-spacing: 0.02em;
+    }
+    .bio strong { color: var(--fg); }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn-pill {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-pill:active { opacity: 0.85; }
+
+    .btn-link {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--btn-link-bg);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .btn-link:hover { border-color: var(--bs-pink); }
+    .btn-link .sub {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--bs-cyan);
+      margin-top: 2px;
+    }
+    .btn-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .vic {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .vic img {
+      width: 15px;
+      height: 15px;
+      border-radius: 2px;
+    }
+    .bottom-bar {
+      height: 3px;
+      width: 100%;
+      background: var(--bs-grad-brand);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-bar">
+      <span class="status"><span class="dot"></span>CONNECTED</span>
+      <span id="timer">00:01</span>
+    </div>
+
+    <section class="hero">
+      <img class="logo" src="assets/backstage-logo-black.png" alt="BackStage">
+      <div>
+        <h1 class="name">澤 青樹</h1>
+        <div class="en">Haruki Sawa</div>
+      </div>
+    </section>
+
+    <section class="roles-card">
+      <div class="role-item"><span class="box"><svg viewBox="0 0 12 12"><polyline points="2.2,6.2 4.8,8.8 9.8,3.2"/></svg></span>企画</div>
+      <div class="role-item"><span class="box"><svg viewBox="0 0 12 12"><polyline points="2.2,6.2 4.8,8.8 9.8,3.2"/></svg></span>PM</div>
+      <div class="role-item"><span class="box"><svg viewBox="0 0 12 12"><polyline points="2.2,6.2 4.8,8.8 9.8,3.2"/></svg></span>運営</div>
+      <div class="role-item"><span class="box"><svg viewBox="0 0 12 12"><polyline points="2.2,6.2 4.8,8.8 9.8,3.2"/></svg></span>クリエイター</div>
+    </section>
+
+    <p class="bio">
+      名刺交換ありがとうございます。<br>
+      VTuberと1on1で通話できるアプリ <strong>BackStage</strong> の企画・開発進行・キャスト運営・制作全般を担当しています。協業・取材・その他ご相談などお気軽にご連絡ください。
+    </p>
+
+    <section class="actions">
+      <button class="btn-pill" id="vcardBtn" type="button">連絡先を保存（vCard）</button>
+
+      <a class="btn-link" href="mailto:h_sawa@virtualidol.info">
+        <div>
+          メールを送る
+          <span class="sub">h_sawa@virtualidol.info</span>
+        </div>
+        <span>&rarr;</span>
+      </a>
+
+      <button class="btn-link" id="discordCopyBtn" type="button">
+        <div>
+          Discord IDをコピー
+          <span class="sub">@hs_backstage</span>
+        </div>
+        <span class="btn-badge" id="discordCopyStatus">COPY</span>
+      </button>
+
+      <a class="btn-link" href="https://back-stage.app" target="_blank" rel="noopener">
+        <div>
+          BackStage 公式サイト
+          <span class="sub">back-stage.app</span>
+        </div>
+        <span>&nearr;</span>
+      </a>
+
+      <a class="btn-link" href="https://x.com/BSapp_" target="_blank" rel="noopener">
+        <div>
+          BackStage 公式 X
+          <span class="sub">@BSapp_</span>
+        </div>
+        <span>&nearr;</span>
+      </a>
+    </section>
+
+    <footer class="foot">
+      <span class="vic">
+        <img src="assets/vic-logo.png" alt="VIC">
+        <span>VIC Inc.</span>
+      </span>
+      <span>NFC CARD</span>
+    </footer>
+    <div class="bottom-bar"></div>
+  </main>
+
+  <script>
+    let sec = 1;
+    const tEl = document.getElementById('timer');
+    setInterval(() => {
+      sec++;
+      tEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }, 1000);
+
+    document.getElementById('discordCopyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('hs_backstage');
+        document.getElementById('discordCopyStatus').textContent = 'COPIED';
+        setTimeout(() => {
+          document.getElementById('discordCopyStatus').textContent = 'COPY';
+        }, 1800);
+      } catch (_) {}
+    });
+
+    document.getElementById('vcardBtn').addEventListener('click', () => {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:澤;青樹;;;',
+        'FN:澤 青樹 (Haruki Sawa)',
+        'ORG:VIC Inc.',
+        'TITLE:BackStage 企画 / PM / 運営 / クリエイター',
+        'EMAIL;TYPE=INTERNET:h_sawa@virtualidol.info',
+        'URL:https://back-stage.app',
+        'NOTE:Discord: @hs_backstage / X: @BSapp_',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Haruki_Sawa_BackStage.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
